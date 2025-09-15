@@ -1,0 +1,63 @@
+{% extends 'base.html'%}
+{% block content%}
+
+<div class="container">
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Livro</th>
+                <th>Usuário</th>
+                <th>Retirada</th>
+                <th>Entrega prevista</th>
+                <th>Entrega real</th>
+                <th>Status</th>
+            </tr>
+            
+        </thead>
+
+         <tbody>
+        {%for loan in loans%}
+        <tr>
+            <td>{{loan.book.name_book}}</td>
+            <td>{{loan.user.username}}</td>
+            <td>{{loan.init_loan}}</td>
+            <td>{{loan.expected_finish}}</td>
+            <td>
+                {% if loan.finish_loan %}
+                {{ loan.finish_loan }}
+                {% else %}
+                    <form action="{{ url_for('finish_loan', id=loan.id) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-success btn-sm">Devolver</button>
+                    </form>
+                {% endif %}
+            </td>
+            <td>
+                {% if loan.status == 0 %}
+                    {% if loan.expected_finish < today%}
+                        Emprestado e em Atraso
+                    {%else%}
+                        Emprestado
+                    {%endif%}
+
+                    {%elif loan.status == 1%}
+                        Devolvido
+                    
+                    {%elif loan.status == 2%}
+                        Devolvido com atraso
+                    {%endif%}
+            </td>
+        </tr>
+        
+
+        {%endfor%}
+    </tbody>
+
+
+    </table>
+
+   
+
+</div>
+
+{% endblock %}

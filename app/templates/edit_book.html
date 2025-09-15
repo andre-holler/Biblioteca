@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+    <form method="POST">
+        {{form.csrf_token}}
+
+        <div class="mb-3">
+            {{ form.name_book.label(class="form-label") }}
+            {{ form.name_book(class="form-control", value=book.name_book) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.author.label(class="form-label") }}
+            {{ form.author(class="form-control", value=book.author) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.year.label(class="form-label") }}
+            {{ form.year(class="form-control", value=book.year) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.publisher.label(class="form-label") }}
+            {{ form.publisher(class="form-control", value=book.publisher) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.genre.label(class="form-label") }}
+            {{ form.genre(class="form-control", value=book.genre) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.quantity.label(class="form-label") }}
+            
+            {% if can_change %}
+                {{ form.quantity(class="form-control", value=book.quantity) }}
+            {% else %}
+                {{ form.quantity(class="form-control", value=book.quantity, disabled=true) }}
+                <div class="form-text">
+                    Não é possível alterar a quantidade enquanto houver livros emprestados.
+                </div>
+            {% endif %}
+        </div>
+
+        {{ form.btnSubmit(class="btn btn-primary mt-3") }}
+
+    </form>
+</div>
+{% endblock %}

@@ -1,14 +1,47 @@
 {% extends 'base.html' %}
 
 {% block content%}
+        
+        <div class="d-flex">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-outline-secondary">Registrar</a>
+            {% endif %}
+        </div>
 
-    <div class="container">
+    <div class="container mt-4">
 
-        {%if current_user.is_authenticated%}
+        {% if current_user.is_authenticated %}
 
-        {%else%}
+
+            {% if loans %}
+                <h3>Empréstimos Ativos</h3>
+                <ul class="list-group">
+                    {% for loan in loans %}
+                        <li class="list-group-item">{{ loan.book.name_book }}</li>
+                    {% endfor %}
+                </ul>
+            {%endif%}
+
+        {% else %}
+            <h1>Bem-vindo!</h1>
+            <p>Faça o login para continuar.</p>
             
-        {%endif%}
+            <form method="POST">
+                {{ form.csrf_token }}
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control") }}
+                </div>
+                {{ form.btnSubmit(class="btn btn-primary") }}
+            </form>
+            
+        {% endif %}
     </div>
 
-{%endblock%}
+{% endblock %}

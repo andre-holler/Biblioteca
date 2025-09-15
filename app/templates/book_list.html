@@ -1,0 +1,36 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<div class="container">
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Ano</th>
+                <th>Quantidade</th>
+                <th>Disponível</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for book in books %}
+
+            <tr>
+                <td>{{ book.name_book }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.year }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>{{ book.avaliable }}</td>
+                <td><a href="{{url_for('edit_book', id=book.id)}}" class="btn btn-secondary">editar</a></td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
