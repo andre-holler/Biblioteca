@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: c12d55a77abe
+Revision ID: 15d4a7795a52
 Revises: 
-Create Date: 2025-09-10 11:12:36.906732
+Create Date: 2025-09-14 19:45:54.415296
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'c12d55a77abe'
+revision = '15d4a7795a52'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -24,7 +24,6 @@ def upgrade():
     sa.Column('author', sa.String(), nullable=True),
     sa.Column('year', sa.Integer(), nullable=True),
     sa.Column('quantity', sa.Integer(), nullable=True),
-    sa.Column('status', sa.Integer(), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('user',
@@ -42,6 +41,7 @@ def upgrade():
     sa.Column('id_book_fk', sa.Integer(), nullable=False),
     sa.Column('init_loan', sa.Date(), nullable=True),
     sa.Column('finish_loan', sa.Date(), nullable=False),
+    sa.Column('status', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['id_book_fk'], ['book.id'], name='fk_bookloan_book_id'),
     sa.ForeignKeyConstraint(['id_user_fk'], ['user.id'], name='fk_bookloan_user_id'),
     sa.PrimaryKeyConstraint('id')
